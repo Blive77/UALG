@@ -1,0 +1,122 @@
+{
+  "id": "plan_1771456585006",
+  "name": "NexoVideo - Plataforma de Criação de Vídeos com IA",
+  "createdAt": "2026-02-18T23:16:25.006Z",
+  "data": {
+    "socios": [
+      {
+        "nome": "Fábio Silva",
+        "habilitacoes": "Mestrado em Engenharia Informática — ISCTE",
+        "experiencia": "8 anos em desenvolvimento web e SaaS, fundador de 2 startups tech",
+        "participacao": "60"
+      },
+      {
+        "nome": "Ana Martins",
+        "habilitacoes": "MBA — Nova School of Business and Economics",
+        "experiencia": "6 anos em marketing digital e growth hacking, ex-Google",
+        "participacao": "40"
+      }
+    ],
+    "investimentos": [
+      { "descricao": "Servidores GPU (rendering de vídeo)", "categoria": "Corpóreo", "valor": "15000" },
+      { "descricao": "Desenvolvimento da plataforma (MVP)", "categoria": "Incorpóreo", "valor": "35000" },
+      { "descricao": "Licenças de software e APIs", "categoria": "Incorpóreo", "valor": "8000" },
+      { "descricao": "Infraestrutura cloud (AWS/Vercel)", "categoria": "Corpóreo", "valor": "5000" },
+      { "descricao": "Marketing digital (lançamento)", "categoria": "Incorpóreo", "valor": "12000" },
+      { "descricao": "Registo de marca e domínios", "categoria": "Incorpóreo", "valor": "2000" },
+      { "descricao": "Equipamento informático (portáteis)", "categoria": "Corpóreo", "valor": "4000" },
+      { "descricao": "Fundo de maneio", "categoria": "Fundo de Maneio", "valor": "9000" }
+    ],
+    "swot": {
+      "strengths": [
+        "Tecnologia proprietária de geração de vídeo com IA",
+        "Equipa técnica forte com experiência em startups",
+        "Pipeline automatizado end-to-end único no mercado",
+        "Interface intuitiva sem curva de aprendizagem",
+        "Custos operacionais baixos (infraestrutura cloud escalável)",
+        "Integração com múltiplos fornecedores de IA (ElevenLabs, Murf.ai)"
+      ],
+      "weaknesses": [
+        "Marca ainda desconhecida no mercado",
+        "Dependência de APIs de terceiros (OpenAI, ElevenLabs)",
+        "Equipa reduzida (2 fundadores) — capacidade limitada",
+        "Necessidade de investimento contínuo em GPU/rendering",
+        "Produto ainda em fase de maturação técnica"
+      ],
+      "opportunities": [
+        "Mercado global de AI video estimado em $2.3B até 2028 (CAGR 22%)",
+        "Crescimento exponencial da procura por vídeo curto (Reels, TikTok, Shorts)",
+        "PMEs e criadores de conteúdo precisam de soluções acessíveis",
+        "Expansão para mercado lusófono (Brasil, PALOP) com pouca concorrência",
+        "Possibilidade de financiamento Portugal 2030 e StartUP Portugal"
+      ],
+      "threats": [
+        "Concorrentes bem financiados (Synthesia $156M, Pictory, InVideo)",
+        "Rápida evolução tecnológica pode tornar features obsoletas",
+        "Regulação europeia de IA (EU AI Act) pode impor restrições",
+        "Aumento de custos de APIs de IA (OpenAI, modelos de voz)",
+        "Risco de grandes players (Google, Adobe) entrarem no mercado"
+      ]
+    },
+    "empresa_nome": "NexoVideo, Lda.",
+    "empresa_cae": "62010 - Atividades de programação informática",
+    "empresa_localizacao": "Lisboa, Portugal",
+    "empresa_capital": "25000",
+    "empresa_missao": "Democratizar a criação de conteúdo vídeo profissional através de inteligência artificial, permitindo que criadores de conteúdo, marketeers e empresas produzam vídeos de alta qualidade de forma rápida, acessível e sem necessidade de competências técnicas de edição.",
+    "empresa_visao": "Ser a plataforma de referência europeia na criação automatizada de vídeos com IA até 2030, servindo mais de 500.000 utilizadores ativos e posicionando-se como líder na interseção entre inteligência artificial e produção de conteúdo audiovisual.",
+    "empresa_valores": "Inovação contínua — Investir permanentemente em I&D e novas tecnologias de IA.\nAcessibilidade — Tornar a produção de vídeo profissional acessível a todos.\nQualidade — Garantir outputs de nível profissional em cada vídeo gerado.\nEficiência — Reduzir drasticamente o tempo e custo de produção de vídeo.\nTransparência — Comunicação clara de preços, funcionalidades e limitações.",
+    "empresa_orgaos": "Assembleia Geral: Fábio Silva (Presidente), Ana Martins\nGerência: Fábio Silva (CEO/CTO — responsável por tecnologia e produto), Ana Martins (COO/CMO — responsável por operações, marketing e vendas)\nConselho Consultivo: 2 advisors com experiência em IA e venture capital",
+    "prod_descricao": "Plataforma SaaS de criação automatizada de vídeos com inteligência artificial. O utilizador insere um título ou script e a plataforma gera automaticamente cenas, seleciona imagens e vídeos de stock, aplica voiceover com IA (ElevenLabs/Murf.ai), adiciona legendas animadas e música de fundo. Funcionalidades principais: Magic Create (geração automática completa), editor de cenas visual, galeria de projetos, múltiplos estilos de vídeo (news, horror stories, tutoriais), e pipeline de conteúdo com autopilot.",
+    "prod_marca": "NexoVideo",
+    "prod_embalagem": "Interface web moderna com tema dark premium, design glassmorphism, responsive para desktop e tablet",
+    "prod_diferenciacao": "Pipeline totalmente automatizado de ponta a ponta (do texto ao vídeo final), integração nativa com múltiplos fornecedores de IA (voiceover, imagens, transcrições), editor visual intuitivo sem curva de aprendizagem, preços competitivos face a concorrentes como Synthesia ou Pictory que custam 3-5x mais.",
+    "prod_garantias": "Garantia de satisfação 14 dias com reembolso total. Suporte técnico por chat e email em menos de 24h. SLA de 99.5% uptime. Exportação ilimitada sem marca de água nos planos pagos.",
+    "preco_politica": "Modelo Freemium com 3 tiers:\n• Free: 3 vídeos/mês, marca de água, até 1 min\n• Pro (29€/mês): 30 vídeos/mês, sem marca de água, até 10 min, vozes premium\n• Business (79€/mês): Vídeos ilimitados, API access, white-label, prioridade de rendering\nDesconto anual: 20% (Pro = 279€/ano, Business = 759€/ano)",
+    "preco_descontos": "20% desconto no plano anual, 50% para estudantes e ONGs, programa de referral com 1 mês grátis por cada novo cliente",
+    "preco_prazos": "Pagamento mensal ou anual via Stripe. Cartão de crédito, débito ou PayPal. Faturação automática no início de cada período.",
+    "dist_canais": "Distribuição 100% digital via plataforma web em nexovideo.com. Sem necessidade de instalação — funciona em qualquer browser moderno. Mercados-alvo: Portugal, Brasil, Espanha e restante Europa. Integração futura com marketplaces como AppSumo para aquisição de early-adopters.",
+    "dist_logistica": "Infraestrutura cloud (AWS/Vercel) com CDN global para baixa latência. Rendering de vídeos em servidores GPU dedicados. Sistema de filas para gestão de carga. Entrega dos vídeos em formato MP4 1080p via download direto ou link partilhável.",
+    "com_website": "https://nexovideo.com",
+    "com_redes": "Instagram (@nexovideo), YouTube (NexoVideo), LinkedIn (NexoVideo), TikTok (@nexovideo), Twitter/X (@nexovideo)",
+    "com_estrategia": "Marketing de conteúdo: canal YouTube com tutoriais e demonstrações do produto.\nSEO: blog com artigos sobre criação de vídeos, IA e marketing digital.\nPaid Ads: Google Ads e Meta Ads com foco em palavras-chave como \"criar vídeo com IA\" e \"AI video generator\".\nParcerias: colaborações com influencers de marketing digital e criadores de conteúdo.\nProduct-led growth: versão gratuita como funil de conversão para planos pagos.\nEmail marketing: nurturing de leads com dicas e case studies.",
+    "com_identidade": "Logotipo: lettering moderno \"NexoVideo\" com ícone estilizado de play/IA.\nCores: Gradiente de roxo (#6366f1) a azul (#3b82f6) sobre fundo dark (#0f172a).\nTipografia: Inter (Google Fonts) — moderna, limpa e altamente legível.\nEstilo visual: Dark mode premium com efeitos glassmorphism, micro-animações e design minimalista.",
+    "swot_so": "Alavancar a tecnologia proprietária e o pipeline automatizado para captar o mercado lusófono em forte crescimento, posicionando-se como a solução mais acessível e completa para criadores de conteúdo e PMEs.",
+    "swot_st": "Utilizar a flexibilidade técnica para integrar rapidamente novas tecnologias de IA, mantendo-se à frente da concorrência. Diversificar fornecedores de IA para reduzir dependência.",
+    "swot_wo": "Investir em marketing de conteúdo e product-led growth para aumentar brand awareness. Candidatar-se ao Portugal 2030 para financiar contratação de equipa técnica adicional.",
+    "swot_wt": "Estabelecer parcerias estratégicas com agências de marketing para criar resiliência comercial. Manter custos fixos baixos através de arquitetura serverless e scaling on-demand.",
+    "fin_capital_proprio": "25000",
+    "fin_emprestimo": "40000",
+    "fin_subsidios": "20000",
+    "fin_outros": "5000",
+    "dr_vendas_1": "85000",
+    "dr_vendas_2": "180000",
+    "dr_vendas_3": "350000",
+    "dr_cmvmc_1": "18000",
+    "dr_cmvmc_2": "32000",
+    "dr_cmvmc_3": "55000",
+    "dr_fse_1": "22000",
+    "dr_fse_2": "28000",
+    "dr_fse_3": "38000",
+    "dr_pessoal_1": "36000",
+    "dr_pessoal_2": "54000",
+    "dr_pessoal_3": "84000",
+    "dr_dep_1": "6000",
+    "dr_dep_2": "6000",
+    "dr_dep_3": "6000",
+    "dr_juros_1": "2400",
+    "dr_juros_2": "1800",
+    "dr_juros_3": "1200",
+    "cf_notas": "Cash-flows calculados com base no crescimento projetado de utilizadores pagos: 150 (Ano 1), 450 (Ano 2), 1200 (Ano 3). Taxa de conversão free-to-paid estimada em 5%. ARPU médio de 42€/mês. Taxa de atualização utilizada: 8%. Custos de aquisição de cliente (CAC) projetado em 35€, com LTV estimado de 504€ (ratio LTV/CAC = 14.4x).",
+    "ind_val": "128500",
+    "ind_tir": "42.3",
+    "ind_payback": "1.8",
+    "resumo_exec": "A NexoVideo é uma plataforma SaaS de criação automatizada de vídeos com inteligência artificial, fundada por Fábio Silva (CTO) e Ana Martins (COO). A empresa oferece uma solução inovadora que permite a qualquer pessoa criar vídeos profissionais a partir de texto, automatizando todo o processo: geração de cenas, seleção de media, voiceover com IA, legendas animadas e música de fundo.\n\nO mercado global de AI video está avaliado em $2.3B e cresce a 22% ao ano. A NexoVideo diferencia-se pela automação completa do pipeline, preços acessíveis (a partir de 29€/mês) e foco no mercado lusófono, com pouca concorrência direta.\n\nO investimento total é de 90.000€, financiado por capital próprio (25.000€), empréstimo bancário (40.000€), subsídios do Portugal 2030 (20.000€) e outros (5.000€). As projeções financeiras indicam breakeven no primeiro ano, com receitas de 85.000€ (Ano 1), 180.000€ (Ano 2) e 350.000€ (Ano 3).\n\nOs indicadores de viabilidade são muito favoráveis: VAL de 128.500€, TIR de 42.3% e período de recuperação do investimento de 1.8 anos. O ratio LTV/CAC de 14.4x demonstra a sustentabilidade do modelo de negócio.\n\nA NexoVideo está posicionada para captar uma fatia significativa do mercado europeu de criação de vídeo com IA, com uma estratégia de product-led growth e expansão internacional.",
+    "anexo_cv": true,
+    "anexo_orcamentos": true,
+    "anexo_contratos": true,
+    "anexo_inqueritos": true,
+    "anexo_plantas": true,
+    "anexo_outros": false,
+    "notas_finais": "Este plano de negócio foi elaborado no âmbito de um trabalho académico. Os valores financeiros apresentados são projeções baseadas em benchmarks do mercado SaaS e do setor de AI video tools (Synthesia, Pictory, InVideo, Lumen5). A plataforma NexoVideo encontra-se em fase de desenvolvimento ativo, com MVP funcional disponível em nexovideo.com.\n\nFontes consultadas: Statista (AI Video Market Report 2024), Crunchbase (funding data), SaaSMetrics.co (benchmarks SaaS), IAPMEI (Portugal 2030)."
+  }
+}

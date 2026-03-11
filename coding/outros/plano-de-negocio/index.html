@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plano de Negócio — Gerador Académico</title>
+    <meta name="description" content="Aplicação para criação de planos de negócio académicos com exportação PDF">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <script src="lib/jspdf.umd.min.js"></script>
+    <script src="lib/jspdf.plugin.autotable.min.js"></script>
+</head>
+
+<body>
+    <!-- Login Screen -->
+    <div class="login-overlay" id="loginOverlay">
+        <div class="login-card">
+            <div class="login-icon">🔐</div>
+            <h2>Acesso Restrito</h2>
+            <p>Introduza as suas credenciais para aceder ao gerador.</p>
+            <form id="loginForm" autocomplete="off">
+                <div class="form-group">
+                    <label for="loginUser">Utilizador</label>
+                    <input type="text" id="loginUser" placeholder="Username" autocomplete="off" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPass">Palavra-passe</label>
+                    <input type="password" id="loginPass" placeholder="Password" autocomplete="off" required>
+                </div>
+                <div class="login-error" id="loginError" style="display:none;">Credenciais inválidas.</div>
+                <button type="submit" class="btn btn-primary btn-full btn-lg">Entrar</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <div class="logo-icon">📋</div>
+                <h1>Plano de Negócio</h1>
+            </div>
+            <p class="subtitle">Gerador Académico</p>
+        </div>
+
+        <div class="sidebar-actions">
+            <button class="btn btn-primary btn-full" id="btnNewPlan" title="Criar novo plano">
+                <span class="btn-icon">＋</span> Novo Plano
+            </button>
+            <div class="sidebar-file-actions">
+                <button class="btn btn-outline btn-sm btn-half" id="btnSaveFile" title="Guardar plano para ficheiro">
+                    💾 Guardar
+                </button>
+                <button class="btn btn-ghost btn-sm btn-half" id="btnLoadFile" title="Carregar plano de ficheiro">
+                    📂 Carregar
+                </button>
+            </div>
+            <input type="file" id="fileInput" accept=".json" style="display:none;">
+        </div>
+
+        <div class="plans-list" id="plansList">
+            <div class="plans-list-header">
+                <span>Os Meus Planos</span>
+            </div>
+            <div class="plans-items" id="plansItems">
+                <!-- Plans rendered by JS -->
+            </div>
+        </div>
+
+        <div class="sidebar-footer">
+            <p>Fábio Felgueiras &copy; 2026</p>
+        </div>
+    </aside>
+
+    <!-- Mobile sidebar toggle -->
+    <button class="sidebar-toggle" id="sidebarToggle">☰</button>
+
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent">
+        <!-- Welcome Screen (no plan selected) -->
+        <div class="welcome-screen" id="welcomeScreen">
+            <div class="welcome-card">
+                <div class="welcome-icon">📊</div>
+                <h2>Bem-vindo ao Gerador de Planos de Negócio</h2>
+                <p>Crie planos de negócio completos para trabalhos académicos com exportação em PDF profissional.</p>
+                <button class="btn btn-primary btn-lg" id="btnWelcomeNew">
+                    <span class="btn-icon">＋</span> Criar Primeiro Plano
+                </button>
+            </div>
+        </div>
+
+        <!-- Plan Editor -->
+        <div class="plan-editor" id="planEditor" style="display:none;">
+            <!-- Plan Header -->
+            <div class="plan-header">
+                <div class="plan-title-section">
+                    <h2 class="plan-name" id="planName" contenteditable="false"></h2>
+                    <button class="btn-icon-only" id="btnRenamePlan" title="Renomear plano">✏️</button>
+                    <button class="btn-icon-only btn-danger" id="btnDeletePlan" title="Eliminar plano">🗑️</button>
+                </div>
+                <div class="plan-meta">
+                    <span class="plan-date" id="planDate"></span>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="progress-text" id="progressText">0% concluído</div>
+            </div>
+
+            <!-- Tabs Navigation -->
+            <div class="tabs-nav" id="tabsNav">
+                <button class="tab-btn active" data-tab="0">
+                    <span class="tab-number">1</span>
+                    <span class="tab-label">Promotor</span>
+                </button>
+                <button class="tab-btn" data-tab="1">
+                    <span class="tab-number">2</span>
+                    <span class="tab-label">Mercado</span>
+                </button>
+                <button class="tab-btn" data-tab="2">
+                    <span class="tab-number">3</span>
+                    <span class="tab-label">Análise SWOT</span>
+                </button>
+                <button class="tab-btn" data-tab="3">
+                    <span class="tab-number">4</span>
+                    <span class="tab-label">EVEF</span>
+                </button>
+                <button class="tab-btn" data-tab="4">
+                    <span class="tab-number">5</span>
+                    <span class="tab-label">Finalização</span>
+                </button>
+            </div>
+
+            <!-- Tab Content -->
+            <div class="tab-content" id="tabContent">
+
+                <!-- TAB 0: Promotor -->
+                <div class="tab-pane active" data-pane="0">
+                    <div class="tab-pane-header">
+                        <h3>Apresentação e Caracterização do Promotor</h3>
+                        <p>Identifique a empresa, os seus promotores e a estrutura organizativa.</p>
+                    </div>
+
+                    <div class="form-section">
+                        <h4 class="section-title">Identificação da Empresa <button class="help-btn" data-help="empresa"
+                                title="Ajuda">?</button></h4>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="empresa_nome">Denominação Social *</label>
+                                <input type="text" id="empresa_nome" data-field="empresa_nome"
+                                    placeholder="Nome da empresa...">
+                            </div>
+                            <div class="form-group">
+                                <label for="empresa_cae">C.A.E. (Código de Atividade Económica)</label>
+                                <div class="cae-autocomplete" id="caeAutocomplete">
+                                    <input type="text" id="empresa_cae" data-field="empresa_cae"
+                                        placeholder="Pesquise por código ou descrição..." autocomplete="off">
+                                    <div class="cae-dropdown" id="caeDropdown"></div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="empresa_localizacao">Localização Geográfica</label>
+                                <input type="text" id="empresa_localizacao" data-field="empresa_localizacao"
+                                    placeholder="Cidade, Distrito...">
+                            </div>
+                            <div class="form-group">
+                                <label for="empresa_capital">Capital Social (€)</label>
+                                <input type="number" id="empresa_capital" data-field="empresa_capital"
+                                    placeholder="Ex: 5000">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h4 class="section-title">Missão, Visão e Valores <button class="help-btn" data-help="missao"
+                                title="Ajuda">?</button></h4>
+                        <div class="form-group">
+                            <label for="empresa_visao">Visão (onde a empresa quer chegar)</label>
+                            <textarea id="empresa_visao" data-field="empresa_visao" rows="3"
+                                placeholder="Como vê a empresa daqui a 5-10 anos?"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="empresa_missao">Missão (razão de ser da empresa) *</label>
+                            <textarea id="empresa_missao" data-field="empresa_missao" rows="3"
+                                placeholder="Qual é o propósito fundamental da empresa?"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="empresa_valores">Valores (princípios orientadores)</label>
+                            <textarea id="empresa_valores" data-field="empresa_valores" rows="3"
+                                placeholder="Ex: Inovação, Qualidade, Sustentabilidade..."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h4 class="section-title">Sócios / Empreendedores <button class="help-btn" data-help="socios"
+                                title="Ajuda">?</button></h4>
+                        <p class="section-desc">Adicione os sócios ou empreendedores do projeto.</p>
+                        <div class="dynamic-table-container">
+                            <table class="data-table" id="tableSocios">
+                                <thead>
+                                    <tr>
+                                        <th>Nome</th>
+                                        <th>Habilitações Literárias</th>
+                                        <th>Experiência Profissional</th>
+                                        <th>Participação (%)</th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tbodySocios"></tbody>
+                            </table>
+                            <button class="btn btn-outline btn-sm" id="btnAddSocio">
+                                <span class="btn-icon">＋</span> Adicionar Sócio
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h4 class="section-title">Estrutura Organizativa <button class="help-btn" data-help="estrutura"
+                                title="Ajuda">?</button></h4>
+                        <div class="form-group">
+                            <label for="empresa_orgaos">Órgãos Sociais (Assembleia Geral, Gerência, Conselho
+                                Fiscal)</label>
+                            <textarea id="empresa_orgaos" data-field="empresa_orgaos" rows="4"
+                                placeholder="Descreva a estrutura organizativa da empresa..."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h4 class="section-title">Organograma <button class="help-btn" data-help="organograma"
+                                title="Ajuda">?</button></h4>
+                        <p class="section-desc">Desenhe o organograma da empresa. Adicione os membros e defina a
+                            hierarquia.</p>
+                        <div class="orgchart-container" id="orgchartContainer">
+                            <div class="orgchart-canvas" id="orgchartCanvas">
+                                <!-- Rendered by JS -->
+                            </div>
+                        </div>
+                        <div class="orgchart-controls">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="orgNome">Nome</label>
+                                    <input type="text" id="orgNome" placeholder="Nome da pessoa...">
+                                </div>
+                                <div class="form-group">
+                                    <label for="orgCargo">Cargo / Função</label>
+                                    <input type="text" id="orgCargo" placeholder="Ex: Diretor de Marketing">
+                                </div>
+                                <div class="form-group">
+                                    <label for="orgPai">Reporta a (Superior)</label>
+                                    <select id="orgPai">
+                                        <option value="">— Topo (sem superior) —</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <button class="btn btn-outline btn-sm" id="btnAddOrgMember">
+                                <span class="btn-icon">＋</span> Adicionar Membro
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 1: Mercado -->
+                <div class="tab-pane" data-pane="1">
+                    <div class="tab-pane-header">
+                        <h3>Estudo de Mercado — Marketing Mix (4 P's)</h3>
+                        <p>Defina a estratégia comercial com base nos 4 P's do marketing.</p>
+                    </div>
+
+                    <div class="form-section">
+                        <h4 class="section-title">🎁 Produto / Serviço <button class="help-btn" data-help="produto"
+                                title="Ajuda">?</button></h4>
+                        <div class="form-group">
+                            <label for="prod_descricao">Descrição do Produto/Serviço *</label>
+                            <textarea id="prod_descricao" data-field="prod_descricao" rows="4"
+                                placeholder="Descreva os produtos ou serviços oferecidos..."></textarea>
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="prod_marca">Marca</label>
+                                <input type="text" id="prod_marca" data-field="prod_marca"
+                                    placeholder="Nome da marca...">
+                            </div>
+                            <div class="form-group">
+                                <label for="prod_embalagem">Embalagem / Design</label>
+                                <input type="text" id="prod_embalagem" data-field="prod_embalagem"
+                                    placeholder="Tipo de embalagem ou design...">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="prod_diferenciacao">Diferenciação face à Concorrência</label>
+                            <textarea id="prod_diferenciacao" data-field="prod_diferenciacao" rows="3"
+                                placeholder="O que distingue o seu produto/serviço da concorrência?"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="prod_garantias">Garantias e Serviço Pós-Venda</label>
+                            <textarea id="prod_garantias" data-field="prod_garantias" rows="2"
+                                placeholder="Garantias oferecidas e suporte pós-venda..."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h4 class="section-title">💰 Preço <button class="help-btn" data-help="preco"
+                                title="Ajuda">?</button></h4>
+                        <div class="form-group">
+                            <label for="preco_politica">Política de Preços *</label>
+                            <textarea id="preco_politica" data-field="preco_politica" rows="3"
+                                placeholder="Como define os preços? Margem aplicada, preços de referência..."></textarea>
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="preco_descontos">Descontos por Segmento</label>
+                                <input type="text" id="preco_descontos" data-field="preco_descontos"
+                                    placeholder="Ex: 10% para estudantes...">
+                            </div>
+                            <div class="form-group">
+                                <label for="preco_prazos">Prazos de Pagamento/Recebimento</label>
+                                <input type="text" id="preco_prazos" data-field="preco_prazos"
+                                    placeholder="Ex: 30 dias...">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h4 class="section-title">📦 Distribuição (Place) <button class="help-btn"
+                                data-help="distribuicao" title="Ajuda">?</button></h4>
+                        <div class="form-group">
+                            <label for="dist_canais">Canais de Venda *</label>
+                            <textarea id="dist_canais" data-field="dist_canais" rows="3"
+                                placeholder="Loja física, online, marketplace, distribuidores..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="dist_logistica">Logística e Colocação no Mercado</label>
+                            <textarea id="dist_logistica" data-field="dist_logistica" rows="3"
+                                placeholder="Como os produtos/serviços chegam ao cliente final?"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h4 class="section-title">📢 Comunicação (Promotion) <button class="help-btn"
+                                data-help="comunicacao" title="Ajuda">?</button></h4>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="com_website">Website</label>
+                                <input type="text" id="com_website" data-field="com_website"
+                                    placeholder="www.exemplo.pt">
+                            </div>
+                            <div class="form-group">
+                                <label for="com_redes">Redes Sociais</label>
+                                <input type="text" id="com_redes" data-field="com_redes"
+                                    placeholder="Instagram, Facebook, LinkedIn...">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="com_estrategia">Estratégia de Comunicação *</label>
+                            <textarea id="com_estrategia" data-field="com_estrategia" rows="4"
+                                placeholder="Publicidade, marketing digital, eventos, materiais promocionais..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="com_identidade">Identidade Visual (Logotipo, Cores, Tipografia)</label>
+                            <textarea id="com_identidade" data-field="com_identidade" rows="3"
+                                placeholder="Descreva a identidade visual da marca..."></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 2: SWOT -->
+                <div class="tab-pane" data-pane="2">
+                    <div class="tab-pane-header">
+                        <h3>Análise SWOT</h3>
+                        <p>Análise das variáveis internas e externas para definir a estratégia.</p>
+                    </div>
+
+                    <div class="swot-matrix">
+                        <div class="swot-header-row">
+                            <div class="swot-corner"></div>
+                            <div class="swot-col-header positive">Fatores Positivos</div>
+                            <div class="swot-col-header negative">Fatores Negativos</div>
+                        </div>
+                        <div class="swot-row">
+                            <div class="swot-row-header internal">Análise<br>Interna</div>
+                            <div class="swot-cell strengths">
+                                <div class="swot-cell-header">
+                                    <span class="swot-icon">💪</span> Pontos Fortes (Strengths)
+                                </div>
+                                <div class="swot-items" id="swotStrengths"></div>
+                                <div class="swot-add">
+                                    <input type="text" placeholder="Adicionar ponto forte..." class="swot-input"
+                                        id="inputStrength">
+                                    <button class="btn-swot-add" data-target="strengths">＋</button>
+                                </div>
+                            </div>
+                            <div class="swot-cell weaknesses">
+                                <div class="swot-cell-header">
+                                    <span class="swot-icon">⚠️</span> Pontos Fracos (Weaknesses)
+                                </div>
+                                <div class="swot-items" id="swotWeaknesses"></div>
+                                <div class="swot-add">
+                                    <input type="text" placeholder="Adicionar ponto fraco..." class="swot-input"
+                                        id="inputWeakness">
+                                    <button class="btn-swot-add" data-target="weaknesses">＋</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="swot-row">
+                            <div class="swot-row-header external">Análise<br>Externa</div>
+                            <div class="swot-cell opportunities">
+                                <div class="swot-cell-header">
+                                    <span class="swot-icon">🚀</span> Oportunidades (Opportunities)
+                                </div>
+                                <div class="swot-items" id="swotOpportunities"></div>
+                                <div class="swot-add">
+                                    <input type="text" placeholder="Adicionar oportunidade..." class="swot-input"
+                                        id="inputOpportunity">
+                                    <button class="btn-swot-add" data-target="opportunities">＋</button>
+                                </div>
+                            </div>
+                            <div class="swot-cell threats">
+                                <div class="swot-cell-header">
+                                    <span class="swot-icon">🔥</span> Ameaças (Threats)
+                                </div>
+                                <div class="swot-items" id="swotThreats"></div>
+                                <div class="swot-add">
+                                    <input type="text" placeholder="Adicionar ameaça..." class="swot-input"
+                                        id="inputThreat">
+                                    <button class="btn-swot-add" data-target="threats">＋</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section" style="margin-top: 2rem;">
+                        <h4 class="section-title">Estratégias Cruzadas <button class="help-btn" data-help="estrategias"
+                                title="Ajuda">?</button></h4>
+                        <div class="strategies-grid">
+                            <div class="strategy-card so">
+                                <h5>S-O — Estratégia Agressiva</h5>
+                                <p class="strategy-desc">Usar pontos fortes para aproveitar oportunidades</p>
+                                <textarea data-field="swot_so" rows="3" placeholder="Que ações pode tomar?"></textarea>
+                            </div>
+                            <div class="strategy-card st">
+                                <h5>S-T — Estratégia de Diversificação</h5>
+                                <p class="strategy-desc">Usar pontos fortes para mitigar ameaças</p>
+                                <textarea data-field="swot_st" rows="3" placeholder="Como se proteger?"></textarea>
+                            </div>
+                            <div class="strategy-card wo">
+                                <h5>W-O — Estratégia de Reestruturação</h5>
+                                <p class="strategy-desc">Corrigir pontos fracos para aproveitar oportunidades</p>
+                                <textarea data-field="swot_wo" rows="3"
+                                    placeholder="Que melhorias implementar?"></textarea>
+                            </div>
+                            <div class="strategy-card wt">
+                                <h5>W-T — Estratégia Defensiva</h5>
+                                <p class="strategy-desc">Eliminar pontos fracos para enfrentar ameaças</p>
+                                <textarea data-field="swot_wt" rows="3" placeholder="Como minimizar riscos?"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 3: EVEF -->
+                <div class="tab-pane" data-pane="3">
+                    <div class="tab-pane-header">
+                        <h3>Estudo de Viabilidade Económico-Financeira (EVEF)</h3>
+                        <p>Demonstre a viabilidade financeira do projeto com projeções e indicadores.</p>
+                    </div>
+
+                    <div class="form-section">
+                        <h4 class="section-title">Plano de Investimentos <button class="help-btn"
+                                data-help="investimentos" title="Ajuda">?</button></h4>
+                        <p class="section-desc">Discrimine todos os investimentos necessários para arrancar o negócio.
+                        </p>
+                        <div class="dynamic-table-container">
+                            <table class="data-table" id="tableInvestimentos">
+                                <thead>
+                                    <tr>
+                                        <th>Descrição do Investimento</th>
+                                        <th>Categoria</th>
+                                        <th>Valor (€)</th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tbodyInvestimentos"></tbody>
+                                <tfoot>
+                                    <tr>
+                                        <td colspan="2"><strong>Total de Investimento</strong></td>
+                                        <td><strong id="totalInvestimento">0 €</strong></td>
+                                        <td></td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                            <button class="btn btn-outline btn-sm" id="btnAddInvestimento">
+                                <span class="btn-icon">＋</span> Adicionar Investimento
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h4 class="section-title">Fontes de Financiamento <button class="help-btn"
+                                data-help="financiamento" title="Ajuda">?</button></h4>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="fin_capital_proprio">Capital Próprio (€)</label>
+                                <input type="number" id="fin_capital_proprio" data-field="fin_capital_proprio"
+                                    placeholder="0">
+                            </div>
+                            <div class="form-group">
+                                <label for="fin_emprestimo">Empréstimo Bancário (€)</label>
+                                <input type="number" id="fin_emprestimo" data-field="fin_emprestimo" placeholder="0">
+                            </div>
+                            <div class="form-group">
+                                <label for="fin_subsidios">Subsídios / Incentivos (€)</label>
+                                <input type="number" id="fin_subsidios" data-field="fin_subsidios" placeholder="0">
+                            </div>
+                            <div class="form-group">
+                                <label for="fin_outros">Outros (€)</label>
+                                <input type="number" id="fin_outros" data-field="fin_outros" placeholder="0">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h4 class="section-title">Demonstração de Resultados Previsionais (3 Anos) <button
+                                class="help-btn" data-help="resultados" title="Ajuda">?</button></h4>
+                        <div class="dynamic-table-container">
+                            <table class="data-table results-table">
+                                <thead>
+                                    <tr>
+                                        <th>Rubrica</th>
+                                        <th>Ano 1 (€)</th>
+                                        <th>Ano 2 (€)</th>
+                                        <th>Ano 3 (€)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Vendas / Prestação de Serviços</td>
+                                        <td><input type="number" data-field="dr_vendas_1" placeholder="0"></td>
+                                        <td><input type="number" data-field="dr_vendas_2" placeholder="0"></td>
+                                        <td><input type="number" data-field="dr_vendas_3" placeholder="0"></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Custos das Mercadorias Vendidas (CMVMC)</td>
+                                        <td><input type="number" data-field="dr_cmvmc_1" placeholder="0"></td>
+                                        <td><input type="number" data-field="dr_cmvmc_2" placeholder="0"></td>
+                                        <td><input type="number" data-field="dr_cmvmc_3" placeholder="0"></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Fornecimentos e Serviços Externos (FSE)</td>
+                                        <td><input type="number" data-field="dr_fse_1" placeholder="0"></td>
+                                        <td><input type="number" data-field="dr_fse_2" placeholder="0"></td>
+                                        <td><input type="number" data-field="dr_fse_3" placeholder="0"></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Gastos com Pessoal</td>
+                                        <td><input type="number" data-field="dr_pessoal_1" placeholder="0"></td>
+                                        <td><input type="number" data-field="dr_pessoal_2" placeholder="0"></td>
+                                        <td><input type="number" data-field="dr_pessoal_3" placeholder="0"></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Depreciações e Amortizações</td>
+                                        <td><input type="number" data-field="dr_dep_1" placeholder="0"></td>
+                                        <td><input type="number" data-field="dr_dep_2" placeholder="0"></td>
+                                        <td><input type="number" data-field="dr_dep_3" placeholder="0"></td>
+                                    </tr>
+                                    <tr class="highlight-row">
+                                        <td><strong>Resultado Operacional (EBIT)</strong></td>
+                                        <td><strong id="dr_ebit_1">0 €</strong></td>
+                                        <td><strong id="dr_ebit_2">0 €</strong></td>
+                                        <td><strong id="dr_ebit_3">0 €</strong></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Juros e Encargos Financeiros</td>
+                                        <td><input type="number" data-field="dr_juros_1" placeholder="0"></td>
+                                        <td><input type="number" data-field="dr_juros_2" placeholder="0"></td>
+                                        <td><input type="number" data-field="dr_juros_3" placeholder="0"></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Impostos (IRC ~21%)</td>
+                                        <td><strong id="dr_irc_1">0 €</strong></td>
+                                        <td><strong id="dr_irc_2">0 €</strong></td>
+                                        <td><strong id="dr_irc_3">0 €</strong></td>
+                                    </tr>
+                                    <tr class="total-row">
+                                        <td><strong>Resultado Líquido</strong></td>
+                                        <td><strong id="dr_rl_1">0 €</strong></td>
+                                        <td><strong id="dr_rl_2">0 €</strong></td>
+                                        <td><strong id="dr_rl_3">0 €</strong></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h4 class="section-title">Mapa de Cash-Flows (3 Anos) <button class="help-btn"
+                                data-help="cashflows" title="Ajuda">?</button></h4>
+                        <div class="form-group">
+                            <label for="cf_notas">Notas sobre Cash-Flows</label>
+                            <textarea id="cf_notas" data-field="cf_notas" rows="4"
+                                placeholder="Explique as assunções usadas para os fluxos de caixa..."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h4 class="section-title">Indicadores de Viabilidade <button class="help-btn"
+                                data-help="indicadores" title="Ajuda">?</button></h4>
+                        <div class="indicators-grid">
+                            <div class="indicator-card">
+                                <div class="indicator-label">VAL (Valor Atual Líquido)</div>
+                                <input type="number" data-field="ind_val" placeholder="0" class="indicator-input">
+                                <div class="indicator-unit">€</div>
+                                <p class="indicator-help">Projeto viável se VAL &gt; 0</p>
+                            </div>
+                            <div class="indicator-card">
+                                <div class="indicator-label">TIR (Taxa Interna de Rentabilidade)</div>
+                                <input type="number" data-field="ind_tir" placeholder="0" step="0.1"
+                                    class="indicator-input">
+                                <div class="indicator-unit">%</div>
+                                <p class="indicator-help">Viável se TIR &gt; taxa de atualização</p>
+                            </div>
+                            <div class="indicator-card">
+                                <div class="indicator-label">Payback (Período de Recuperação)</div>
+                                <input type="number" data-field="ind_payback" placeholder="0" step="0.1"
+                                    class="indicator-input">
+                                <div class="indicator-unit">anos</div>
+                                <p class="indicator-help">Tempo para recuperar o investimento</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 4: Finalização -->
+                <div class="tab-pane" data-pane="4">
+                    <div class="tab-pane-header">
+                        <h3>Finalização e Anexos</h3>
+                        <p>Reveja o plano, adicione documentação complementar e exporte o documento final.</p>
+                    </div>
+
+                    <div class="form-section">
+                        <h4 class="section-title">Resumo Executivo <button class="help-btn" data-help="resumo"
+                                title="Ajuda">?</button></h4>
+                        <div class="form-group">
+                            <label for="resumo_exec">Resumo do Plano de Negócio</label>
+                            <textarea id="resumo_exec" data-field="resumo_exec" rows="6"
+                                placeholder="Apresente um resumo global do plano de negócio, destacando os pontos mais relevantes de cada secção..."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h4 class="section-title">Checklist de Anexos <button class="help-btn" data-help="anexos"
+                                title="Ajuda">?</button></h4>
+                        <p class="section-desc">Marque os documentos de suporte incluídos no trabalho.</p>
+                        <div class="checklist">
+                            <label class="check-item">
+                                <input type="checkbox" data-field="anexo_cv"> Currículos (CVs) dos promotores
+                            </label>
+                            <label class="check-item">
+                                <input type="checkbox" data-field="anexo_orcamentos"> Orçamentos reais de fornecedores
+                            </label>
+                            <label class="check-item">
+                                <input type="checkbox" data-field="anexo_contratos"> Contratos de promessa ou
+                                arrendamento
+                            </label>
+                            <label class="check-item">
+                                <input type="checkbox" data-field="anexo_inqueritos"> Inquéritos ou estudos de mercado
+                            </label>
+                            <label class="check-item">
+                                <input type="checkbox" data-field="anexo_plantas"> Plantas do espaço / localização
+                            </label>
+                            <label class="check-item">
+                                <input type="checkbox" data-field="anexo_outros"> Outros documentos relevantes
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h4 class="section-title">Notas Finais <button class="help-btn" data-help="notas"
+                                title="Ajuda">?</button></h4>
+                        <div class="form-group">
+                            <label for="notas_finais">Observações adicionais</label>
+                            <textarea id="notas_finais" data-field="notas_finais" rows="4"
+                                placeholder="Quaisquer notas ou observações adicionais ao trabalho..."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="final-export-section">
+                        <h4 class="section-title">Exportação Final</h4>
+                        <p class="section-desc">Exporte o plano de negócio completo com todas as fases num único PDF.
+                        </p>
+                        <button class="btn btn-primary btn-lg" id="btnExportFull">
+                            📄 Exportar Plano Completo (PDF)
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation + Export -->
+            <div class="tab-footer">
+                <button class="btn btn-ghost" id="btnPrev" style="visibility:hidden;">
+                    ← Anterior
+                </button>
+                <button class="btn btn-outline" id="btnExportPhase">
+                    📄 Exportar PDF desta Fase
+                </button>
+                <button class="btn btn-primary" id="btnNext">
+                    Seguinte →
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Rename Modal -->
+    <div class="modal-overlay" id="renameModal" style="display:none;">
+        <div class="modal-content">
+            <h3>Renomear Plano</h3>
+            <input type="text" id="renameInput" class="modal-input" placeholder="Novo nome do plano...">
+            <div class="modal-actions">
+                <button class="btn btn-ghost" id="btnCancelRename">Cancelar</button>
+                <button class="btn btn-primary" id="btnConfirmRename">Renomear</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Confirm Modal -->
+    <div class="modal-overlay" id="deleteModal" style="display:none;">
+        <div class="modal-content">
+            <h3>Eliminar Plano</h3>
+            <p>Tem a certeza que deseja eliminar este plano? Esta ação não pode ser desfeita.</p>
+            <div class="modal-actions">
+                <button class="btn btn-ghost" id="btnCancelDelete">Cancelar</button>
+                <button class="btn btn-danger" id="btnConfirmDelete">Eliminar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Help Modal -->
+    <div class="modal-overlay" id="helpModal" style="display:none;">
+        <div class="modal-content help-modal-content">
+            <button class="help-modal-close" id="btnCloseHelp">&times;</button>
+            <h3 id="helpModalTitle"></h3>
+            <div class="help-modal-body" id="helpModalBody"></div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <footer class="app-footer">Feito por Fabio Felgueiras — UAlg 2026</footer>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

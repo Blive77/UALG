@@ -1,0 +1,15 @@
+{
+  "id": "plan_1771510713409",
+  "name": "Novo Plano 2",
+  "createdAt": "2026-02-19T14:18:33.409Z",
+  "data": {
+    "socios": [],
+    "investimentos": [],
+    "swot": {
+      "strengths": [],
+      "weaknesses": [],
+      "opportunities": [],
+      "threats": []
+    }
+  }
+}

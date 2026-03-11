@@ -1,0 +1,99 @@
+===========================================================
+  COMO RODAR A PÁGINA — Plano de Negócio (Gerador Académico)
+===========================================================
+
+REQUISITOS
+----------
+  - Python 3 instalado (versão 3.6 ou superior)
+  - Um browser moderno (Chrome, Firefox, Edge, etc.)
+
+Nota: Não é necessário instalar nenhuma dependência extra.
+      O servidor usa apenas módulos nativos do Python.
+
+
+===========================================================
+  INSTRUÇÕES PARA WINDOWS
+===========================================================
+
+1. Abrir o terminal (Prompt de Comando ou PowerShell):
+   - Pressione  Win + R , escreva  cmd  e pressione Enter
+   - Ou procure "PowerShell" no menu Iniciar
+
+2. Navegar até à pasta do projeto:
+   cd C:\caminho\para\plano-de-negocio
+
+3. Verificar se o Python está instalado:
+   python --version
+   (Deve mostrar algo como "Python 3.x.x")
+   Se não funcionar, tente:
+   python3 --version
+
+4. Iniciar o servidor:
+   python server.py
+   (Se não funcionar, tente: python3 server.py)
+
+5. Deverá ver a mensagem:
+   🚀 Servidor Plano de Negócio a correr em http://localhost:3001
+
+6. Abrir o browser e aceder ao endereço:
+   http://localhost:3001
+
+7. Para parar o servidor:
+   Pressione  Ctrl + C  no terminal
+
+
+===========================================================
+  INSTRUÇÕES PARA LINUX
+===========================================================
+
+1. Abrir o terminal:
+   - Atalho:  Ctrl + Alt + T
+   - Ou procure "Terminal" nas aplicações
+
+2. Navegar até à pasta do projeto:
+   cd /caminho/para/plano-de-negocio
+
+3. Verificar se o Python 3 está instalado:
+   python3 --version
+   (Deve mostrar algo como "Python 3.x.x")
+
+   Se não estiver instalado, instalar com:
+   - Ubuntu/Debian:  sudo apt install python3
+   - Fedora:         sudo dnf install python3
+   - Arch:           sudo pacman -S python
+
+4. Iniciar o servidor:
+   python3 server.py
+
+5. Deverá ver a mensagem:
+   🚀 Servidor Plano de Negócio a correr em http://localhost:3001
+
+6. Abrir o browser e aceder ao endereço:
+   http://localhost:3001
+
+7. Para parar o servidor:
+   Pressione  Ctrl + C  no terminal
+
+
+===========================================================
+  RESOLUÇÃO DE PROBLEMAS
+===========================================================
+
+  ❌ "python" não é reconhecido como comando
+     → No Windows, reinstale o Python e marque a opção
+       "Add Python to PATH" durante a instalação.
+     → No Linux, tente usar "python3" em vez de "python".
+
+  ❌ A porta 3001 já está em uso
+     → Outro programa está a usar a porta 3001.
+     → Feche esse programa ou altere a porta no ficheiro
+       server.py (linha 13: PORT = 3001).
+
+  ❌ A página não carrega no browser
+     → Confirme que o servidor está a correr no terminal.
+     → Verifique se o endereço é http://localhost:3001
+       (e não https).
+
+===========================================================
+  Fábio Felgueiras © 2026
+===========================================================

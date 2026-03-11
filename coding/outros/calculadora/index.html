@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="pt-PT" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Web Pro</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Math.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/12.4.0/math.js"></script>
+    <!-- Nerdamer -->
+    <script src="https://cdn.jsdelivr.net/npm/nerdamer@1.1.13/nerdamer.core.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/nerdamer@1.1.13/Algebra.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/nerdamer@1.1.13/Calculus.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/nerdamer@1.1.13/Solve.js"></script>
+    <!-- MathLive -->
+    <script defer src="https://unpkg.com/mathlive"></script>
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <header class="app-header">
+                <h1>Calculadora <span class="subtitle">(Unified Pro)</span></h1>
+                <div class="mode-toggles">
+                    <button id="toggle-advanced" class="toggle-btn">Avançado</button>
+                    <div class="theme-toggle" id="theme-toggle" data-tooltip="Alternar Tema">
+                        <i class="fa-solid fa-moon"></i>
+                    </div>
+                </div>
+            </header>
+
+            <div class="unified-grid">
+                <!-- Left Column: Math Tools & Calculator -->
+                <div class="left-column">
+                    <div class="calculator-wrapper">
+                        <div class="display-section" id="display-section">
+                            <div class="multiline-container">
+                                <div class="input-toolbar">
+                                    <button id="toggle-angle" class="toggle-btn angle-toggle hidden">Rad</button>
+                                    <div class="toolbar-spacer"></div>
+                                    <button class="toolbar-btn" id="btn-copy-latex" title="Copiar como LaTeX">
+                                        <i class="fa-solid fa-copy"></i>
+                                    </button>
+                                    <button class="toolbar-btn" id="btn-history" title="Histórico">
+                                        <i class="fa-solid fa-clock-rotate-left"></i>
+                                    </button>
+                                    <button class="toolbar-btn" id="btn-mic" title="Entrada por voz">
+                                        <i class="fa-solid fa-microphone"></i>
+                                    </button>
+                                </div>
+                                <!-- MathLive Input -->
+                                <math-field id="math-input" virtual-keyboard-mode="off"></math-field>
+
+                            </div>
+                            <!-- History Popup -->
+                            <div class="history-popup hidden" id="history-popup">
+                                <div class="history-popup-header">
+                                    <span>Histórico</span>
+                                    <button class="history-popup-close" id="history-popup-close"><i
+                                            class="fa-solid fa-xmark"></i></button>
+                                </div>
+                                <div class="history-popup-list" id="history-popup-list">
+                                    <p class="history-empty">Nenhum cálculo no histórico.</p>
+                                </div>
+                                <div class="history-popup-footer">
+                                    <button class="history-popup-clear" id="history-popup-clear"><i
+                                            class="fa-solid fa-trash"></i> Limpar</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Main Keypad Area -->
+                        <div class="keypad-layout">
+                            <!-- Basic Keypad -->
+                            <div class="keypad basic-keypad" id="basic-keypad">
+                                <button class="key action" data-val="clear" title="Limpar tudo">C</button>
+                                <button class="key action" data-val="backspace" title="Apagar"><i
+                                        class="fa-solid fa-delete-left"></i></button>
+                                <button class="key action" data-val="pct" title="Percentagem">%</button>
+                                <button class="key operator" data-val="/" title="Dividir">÷</button>
+
+                                <button class="key number" data-val="7" title="7">7</button>
+                                <button class="key number" data-val="8" title="8">8</button>
+                                <button class="key number" data-val="9" title="9">9</button>
+                                <button class="key operator" data-latex="\times " title="Multiplicar">×</button>
+
+                                <button class="key number" data-val="4" title="4">4</button>
+                                <button class="key number" data-val="5" title="5">5</button>
+                                <button class="key number" data-val="6" title="6">6</button>
+                                <button class="key operator" data-val="-" title="Subtrair">−</button>
+
+                                <button class="key number" data-val="1" title="1">1</button>
+                                <button class="key number" data-val="2" title="2">2</button>
+                                <button class="key number" data-val="3" title="3">3</button>
+                                <button class="key operator" data-val="+" title="Somar">+</button>
+
+                                <button class="key number zero" data-val="0" title="0">0</button>
+                                <button class="key number" data-val="." title="Ponto decimal">.</button>
+                                <button class="key solve" data-val="solve" title="Calcular">=</button>
+                            </div>
+
+                            <!-- Right Expand: ALL advanced keys -->
+                            <div class="advanced-right-panel expandable hidden" id="advanced-right">
+                                <!-- MathLive equation-entry buttons (with placeholder □ labels) -->
+                                <button class="key ml-cmd" data-action="smartExponent"
+                                    title="Expoente">x<sup>□</sup></button>
+                                <button class="key ml-cmd" data-latex="\sqrt{\placeholder{}}"
+                                    title="Raiz quadrada">√□</button>
+                                <button class="key ml-cmd" data-latex="\sqrt[\placeholder{}]{\placeholder{}}"
+                                    title="Raiz enésima"><sup>□</sup>√□</button>
+                                <button class="key ml-cmd" data-latex="\frac{\placeholder{}}{\placeholder{}}"
+                                    title="Fração"><span class="frac-icon"><span>□</span><span>□</span></span></button>
+                                <!-- Row 2: vars & parens -->
+                                <button class="key var" data-val="x" title="Variável x">x</button>
+                                <button class="key var" data-val="y" title="Variável y">y</button>
+                                <button class="key paren" data-val="(" title="Abrir parêntesis">(</button>
+                                <button class="key paren" data-val=")" title="Fechar parêntesis">)</button>
+                                <!-- Row 3: =, n!, constants -->
+                                <button class="key var" data-val="=" title="Sinal de igual">=</button>
+                                <button class="key func" data-val="!" title="Fatorial">n!</button>
+                                <button class="key const" data-val="pi" title="Pi (π ≈ 3.14159)">π</button>
+                                <button class="key const" data-val="e" title="Número de Euler (e ≈ 2.71828)">e</button>
+                                <!-- Row 4: Shift + Trig (with inverse labels) -->
+                                <button class="key shift-key" id="shift-toggle"
+                                    title="Shift - funções inversas">⇧</button>
+                                <button class="key func shiftable" data-val="sin(" data-shift-val="asin("
+                                    title="Seno / Shift: Arco seno"><span class="shift-label">sin⁻¹</span>sin</button>
+                                <button class="key func shiftable" data-val="cos(" data-shift-val="acos("
+                                    title="Cosseno / Shift: Arco cosseno"><span
+                                        class="shift-label">cos⁻¹</span>cos</button>
+                                <button class="key func shiftable" data-val="tan(" data-shift-val="atan("
+                                    title="Tangente / Shift: Arco tangente"><span
+                                        class="shift-label">tan⁻¹</span>tan</button>
+                                <!-- Row 5 -->
+                                <button class="key func shiftable" data-val="log("
+                                    data-shift-latex="10^{\placeholder{}}"
+                                    title="Logaritmo base 10 / Shift: 10 elevado a"><span
+                                        class="shift-label">10<sup>x</sup></span>log</button>
+                                <button class="key func shiftable" data-val="ln(" data-shift-latex="e^{\placeholder{}}"
+                                    title="Logaritmo natural / Shift: e elevado a"><span
+                                        class="shift-label">e<sup>x</sup></span>ln</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Results & AI -->
+                <div class="right-column">
+                    <!-- Realtime Results Container -->
+                    <div class="panel-card results-view">
+                        <div class="results-container" id="results-display">
+                            <!-- Results will be injected here -->
+                        </div>
+                    </div>
+
+                    <!-- AI Container -->
+                    <div class="panel-card ai-view">
+                        <div class="ai-controls">
+                            <p class="ai-title"><strong>AI Assistant:</strong> Escreve uma fórmula e eu ajudo!</p>
+                            <p class="ai-subtitle">A usar IA pública gratuita. Sem limites chatos!</p>
+                            <div class="ai-btn-group">
+                                <button class="ai-btn" id="ai-explain"><i class="fa-solid fa-chalkboard-user"></i>
+                                    Explicar</button>
+                                <button class="ai-btn" id="ai-hint"><i class="fa-solid fa-lightbulb"></i> Dica</button>
+                            </div>
+                        </div>
+                        <div class="ai-output" id="ai-output">
+                            <!-- AI res -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <footer class="app-footer">
+                Desenvolvida por Fábio Felgueiras · Universidade do Algarve · 2026
+            </footer>
+
+            <!-- AI Explanation Modal -->
+            <div class="ai-modal-overlay hidden" id="ai-modal-overlay">
+                <div class="ai-modal">
+                    <div class="ai-modal-header">
+                        <span><i class="fa-solid fa-chalkboard-user"></i> Assistente AI</span>
+                        <button class="ai-modal-close" id="ai-modal-close"><i class="fa-solid fa-xmark"></i></button>
+                    </div>
+                    <div class="ai-modal-body" id="ai-modal-body">
+                        <!-- AI content injected here -->
+                    </div>
+                </div>
+            </div>
+
+
+        </main>
+
+        <!-- Toast Notifications -->
+        <div id="toast-container"></div>
+    </div>
+
+    <!-- Script -->
+    <script src="script.js"></script>
+</body>
+
+</html>
